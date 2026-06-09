@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-baxsan-green: #09a84a;
+  --color-baxsan-green-dark: #06813a;
+  --color-baxsan-green-light: #39b54a;
+  --color-baxsan-blue: #29abe2;
+  --color-baxsan-blue-bright: #00b5ff;
+  --color-baxsan-bg: #f5f5f5;
+  --color-baxsan-surface: #ffffff;
+  --color-baxsan-muted: #e5e5e5;
+  --color-baxsan-text: #111827;
+  --color-baxsan-text-secondary: #6b7280;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-baxsan-text);
+  background-color: var(--color-baxsan-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out forwards;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-baxsan-green) 0%, var(--color-baxsan-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    #f0fdf4 0%,
+    #ffffff 40%,
+    #eff6ff 100%
+  );
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(9, 168, 74, 0.15);
+}
